@@ -32,3 +32,21 @@ int main(void) {
 
     return 0;
 }
+
+// Ingresar el consumo electrico de cada mes
+void leerConsumos(double consumos[], char nombresMeses[MESES][15]) {
+    int i;
+    for (i = 0; i < MESES; i++) {
+        do {
+            printf("Ingrese el consumo de %s (kWh): ", nombresMeses[i]);
+            if (scanf("%lf", &consumos[i]) != 1 || consumos[i] < 0.0) {
+                printf("Entrada invalida. Ingrese un consumo mayor o igual a 0.\n");
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF) {
+                    // Limpiar buffer de entrada
+                }
+                consumos[i] = -1.0;
+            }
+        } while (consumos[i] < 0.0);
+    }
+}
