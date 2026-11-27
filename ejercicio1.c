@@ -13,3 +13,22 @@ double calcularPromedioConsumo(double totalConsumo);
 int indiceMayorConsumo(double consumos[]);
 int indiceMenorConsumo(double consumos[]);
 void mostrarResumen(double consumos[], char nombresMeses[MESES][15]);
+
+int main(void) {
+    if (setlocale(LC_CTYPE, "Spanish") == NULL) {
+        setlocale(LC_CTYPE, "");
+    }
+
+    // Arreglo con los nombres de los meses y arreglo unidimensional de consumos
+    char nombresMeses[MESES][15] = {
+        "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio"
+    };
+    double consumos[MESES];
+
+    // Invocar funciones principales
+    leerConsumos(consumos, nombresMeses);
+    mostrarConsumos(consumos, nombresMeses);
+    mostrarResumen(consumos, nombresMeses);
+
+    return 0;
+}
